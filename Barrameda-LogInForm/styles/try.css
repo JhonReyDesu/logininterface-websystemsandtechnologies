@@ -1,0 +1,240 @@
+/* ── IMPORT FONTS (matching index.html) ── */
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+/* ── CSS VARIABLES (mirrored from index.html) ── */
+:root {
+  --bg:         #1a1848;
+  --bg2:        #22205e;
+  --bg3:        #2c2975;
+  --card:       #252360;
+  --card2:      #2e2b72;
+  --border:     rgba(255, 255, 255, 0.08);
+  --accent:     #ff6b35;
+  --accent2:    #ff8f65;
+  --text:       #f0efff;
+  --muted:      #9b9ec7;
+  --success:    #34d399;
+  --error:      #f87171;
+  --shadow:     0 4px 32px rgba(0, 0, 0, 0.4);
+  --tag-bg:     rgba(255, 107, 53, 0.15);
+}
+
+/* ── RESET & GLOBALS ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Space Grotesk', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+
+  /* Subtle radial glow in the background like the hero section */
+  background-image:
+    radial-gradient(ellipse at 20% 50%, rgba(45, 31, 110, 0.6) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 20%, rgba(255, 107, 53, 0.08) 0%, transparent 50%);
+  background-color: var(--bg);
+}
+
+/* ── DOT PATTERN OVERLAY (from hero-bg-dots) ── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: radial-gradient(circle, rgba(255,255,255,0.12) 1px, transparent 1px);
+  background-size: 28px 28px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── LOGIN CONTAINER ── */
+.login-container {
+  position: relative;
+  z-index: 1;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 2.75rem 2.5rem 2.25rem;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: var(--shadow), 0 0 0 1px rgba(255,107,53,0.06);
+  animation: fadeSlideUp 0.5s ease both;
+}
+
+/* Accent top border line */
+.login-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 1.5rem;
+  right: 1.5rem;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent), #ff9a3c);
+  border-radius: 0 0 4px 4px;
+}
+
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── HEADING ── */
+.login-container h2 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 0.4rem;
+  letter-spacing: -0.01em;
+}
+
+.login-container h2::after {
+  content: '.';
+  color: var(--accent);
+}
+
+/* Optional subtitle hint */
+.login-container h2 + p,
+.login-container h2 ~ .subtitle {
+  color: var(--muted);
+  font-size: 0.88rem;
+  margin-bottom: 1.75rem;
+}
+
+/* ── FORM GROUP ── */
+.form-group {
+  margin-bottom: 1.35rem;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--muted);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-bottom: 0.45rem;
+}
+
+/* ── INPUTS ── */
+.form-group input {
+  width: 100%;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.72rem 1rem;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.95rem;
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+.form-group input::placeholder {
+  color: rgba(155, 158, 199, 0.45);
+}
+
+.form-group input:focus {
+  border-color: rgba(255, 107, 53, 0.55);
+  background: var(--bg3);
+  box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.12);
+}
+
+/* ── ERROR MESSAGES ── */
+.error {
+  font-size: 0.8rem;
+  color: var(--error);
+  margin-top: 0.4rem;
+  font-weight: 500;
+  display: none;
+  animation: fadeIn 0.2s ease;
+}
+
+.error:not(:empty) {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── SUBMIT BUTTON ── */
+button[type="submit"] {
+  width: 100%;
+  margin-top: 0.4rem;
+  padding: 0.8rem 1.5rem;
+  background: var(--accent);
+  color: #fff;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  letter-spacing: 0.02em;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+
+button[type="submit"]:hover {
+  transform: translateY(-2px);
+  background: var(--accent2);
+  box-shadow: 0 8px 24px rgba(255, 107, 53, 0.4);
+}
+
+button[type="submit"]:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+/* ── SUCCESS MESSAGE ── */
+.success {
+  display: none;
+  margin-top: 1rem;
+  padding: 0.65rem 1rem;
+  background: rgba(52, 211, 153, 0.12);
+  border: 1px solid rgba(52, 211, 153, 0.3);
+  border-radius: 8px;
+  color: var(--success);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-align: center;
+  animation: fadeIn 0.3s ease;
+}
+
+.success:not(:empty) {
+  display: block;
+}
+
+/* ── FOOTER LINK (optional, for "forgot password" etc.) ── */
+.login-footer {
+  margin-top: 1.25rem;
+  text-align: center;
+  font-size: 0.83rem;
+  color: var(--muted);
+}
+
+.login-footer a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.2s;
+}
+
+.login-footer a:hover {
+  color: var(--accent2);
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 480px) {
+  .login-container {
+    margin: 1rem;
+    padding: 2rem 1.5rem 1.75rem;
+  }
+}
